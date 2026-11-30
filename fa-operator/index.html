@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator 30 Day Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: matchday broadcast desk, confident and plain
+   IDEA: a stadium control room where one football travels the whole production line
+   PICTURE: animated pitch pipeline with two talking presenters
+   COLOUR and TYPE: client palette on near-black pitch, Bricolage headings, Instrument body
+   LAYOUT: hero scene, flow, demo, answers, method, trust, proof, questions */
+:root{--bg:#020D0A;--ink:#F6FCF7;--gold:#FFD16B;--mint:#4CF0A8;--sky:#84D2FF;--mute:#a9bdb2;--line:rgba(246,252,247,.12);--card:rgba(246,252,247,.04)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch;color:#dbe8e0}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:radial-gradient(1200px 600px at 80% 0%,rgba(76,240,168,.14),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(132,210,255,.10),transparent 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.lead{font-size:19px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mint);background:rgba(76,240,168,.06)}
+.scene{width:100%;aspect-ratio:16/11;border-radius:22px;background:linear-gradient(160deg,#04221a,#02120d);border:1px solid var(--line);overflow:hidden;position:relative}
+.scene svg{width:100%;height:100%;display:block}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;transition:border-color .4s,background .4s,transform .4s}
+.step .n{color:var(--gold)}
+.step.on{border-color:var(--mint);background:rgba(76,240,168,.08);transform:translateY(-3px)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=range]{width:100%;accent-color:var(--mint);height:44px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(40px,6vw,64px);font-weight:800;color:var(--mint);line-height:1}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.out div{border:1px solid var(--line);border-radius:14px;padding:14px}
+.out b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;color:var(--sky)}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.bar{height:10px;border-radius:99px;background:rgba(246,252,247,.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .5s}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500}
+td:first-child{font-weight:600;width:24%}
+ol.work{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:w}
+ol.work li{counter-increment:w;border-left:3px solid var(--sky);padding:6px 0 6px 18px}
+ol.work li::before{content:"Step " counter(w);display:block;color:var(--sky);font-family:"JetBrains Mono",monospace;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.card h3{color:var(--mint)}
+.gold h3{color:var(--gold)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.q{border:1px dashed rgba(255,209,107,.5);border-radius:16px;padding:20px}
+.q span{color:var(--gold)}
+footer{padding:30px max(5vw,16px);color:var(--mute);border-top:1px solid var(--line)}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:4px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Instrument Sans";cursor:pointer}.chip.on{border-color:var(--mint);background:rgba(76,240,168,.12);color:var(--mint)}.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--mint)}.auto li{margin:8px 0;padding:10px 14px;border-left:3px solid var(--mint);background:rgba(76,240,168,.05);border-radius:0 10px 10px 0;list-style:none}.auto{padding:0;margin:12px 0 0}.talkA{animation:talk 3.2s infinite}
+.talkB{animation:talk 3.2s 1.6s infinite}
+@keyframes talk{0%,45%{opacity:1;transform:translateY(0)}50%,100%{opacity:0;transform:translateY(4px)}}
+@media(max-width:900px){.hgrid,.demo{grid-template-columns:minmax(0,1fr)}.grid6,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid6,.cards,.qs,ol.work,.out{grid-template-columns:minmax(0,1fr)}table{font-size:14px}thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0;width:auto!important}td:first-child{color:var(--gold)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div class="h-in">
+      <p class="mono" style="color:var(--gold)">Proposal for Freedom Accelerator: AI Integrator and Ops</p>
+      <h1>Leads, setters, closers and reports, running without the founder stepping in.</h1>
+      <p class="lead">I will map how leads, booked calls, setters, closers and onboarding move through Freedom Accelerator, remove the manual steps, and keep your AI caller and setters running.</p>
+      <div class="tags mono"><span class="tag">GoHighLevel</span><span class="tag">Claude Code</span><span class="tag">AI voice and text agents</span><span class="tag">Slack</span><span class="tag">n8n</span><span class="tag">FA HQ</span></div>
+    </div>
+    <div class="scene h-in" aria-label="Animated illustration of leads flowing through an automated CRM">
+      <svg viewBox="0 0 640 440" role="img">
+        <defs><linearGradient id="col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b22"/><stop offset="1" stop-color="#061a14"/></linearGradient>
+        <path id="r1" d="M40 220 C120 220 120 120 210 120 S330 220 420 220 S520 120 600 120"/>
+        <path id="r2" d="M40 220 C120 220 120 320 210 320 S330 220 420 220 S520 320 600 320"/></defs>
+        <g font-family="JetBrains Mono" font-size="12" text-anchor="middle">
+          <rect x="16" y="180" width="64" height="80" rx="12" fill="url(#col)" stroke="#84D2FF"/><text x="48" y="226" fill="#84D2FF">Lead</text>
+          <rect x="170" y="88" width="84" height="64" rx="12" fill="url(#col)" stroke="#4CF0A8"/><text x="212" y="118" fill="#F6FCF7">AI setter</text><text x="212" y="134" fill="#F6FCF7">replies</text>
+          <rect x="170" y="288" width="84" height="64" rx="12" fill="url(#col)" stroke="#4CF0A8"/><text x="212" y="318" fill="#F6FCF7">AI caller</text><text x="212" y="334" fill="#F6FCF7">books</text>
+          <rect x="374" y="186" width="92" height="68" rx="12" fill="url(#col)" stroke="#FFD16B"/><text x="420" y="216" fill="#FFD16B">Closer</text><text x="420" y="232" fill="#FFD16B">call</text>
+          <rect x="556" y="88" width="72" height="64" rx="12" fill="url(#col)" stroke="#4CF0A8"/><text x="592" y="118" fill="#F6FCF7">Slack</text><text x="592" y="134" fill="#F6FCF7">alert</text>
+          <rect x="556" y="288" width="72" height="64" rx="12" fill="url(#col)" stroke="#4CF0A8"/><text x="592" y="318" fill="#F6FCF7">FA HQ</text><text x="592" y="334" fill="#F6FCF7">report</text>
+        </g>
+        <use href="#r1" fill="none" stroke="rgba(132,210,255,.3)" stroke-width="2" stroke-dasharray="5 7"/>
+        <use href="#r2" fill="none" stroke="rgba(132,210,255,.3)" stroke-width="2" stroke-dasharray="5 7"/>
+        <g><circle r="9" fill="#4CF0A8"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle></g>
+        <g><circle r="9" fill="#84D2FF"><animateMotion dur="5s" begin="1.6s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle></g>
+        <g><circle r="9" fill="#FFD16B"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle></g>
+        <g transform="translate(320 40)"><rect x="-120" y="-20" width="240" height="40" rx="20" fill="rgba(76,240,168,.1)" stroke="#4CF0A8"/><text y="5" font-family="Instrument Sans" font-size="14" fill="#4CF0A8" text-anchor="middle" class="pulse">Every lead moves on its own</text></g>
+        <g transform="translate(320 410)"><text font-family="JetBrains Mono" font-size="12" fill="#a9bdb2" text-anchor="middle">Every dot is a lead moving from ad to closer</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band rv"><div class="wrap">
+  <h2>My first 30 days</h2>
+  <p>Six stages, each one checked with you before the next begins.</p>
+  <div class="grid6" id="flow"></div>
+</div></section>
+
+<section class="band rv" style="background:rgba(132,210,255,.04)"><div class="wrap">
+  <h2>Try it: what should ship first?</h2>
+  <p>Pick the area and tick what still happens by hand. The plan on the right shows what I would ship.</p>
+  <div class="demo">
+    <div class="panel">
+      <label>Area</label>
+      <div id="crms"></div>
+      <label style="margin-top:18px">Done manually today</label>
+      <div id="tasks"></div>
+    </div>
+    <div class="panel">
+      <div class="big" id="cnt">0</div>
+      <p style="margin-top:6px">fixes in my first weeks</p>
+      <ul class="auto" id="plan"></ul>
+      <p class="note">Example plan only. The real one comes from my first week mapping your business.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>How I would work with you</h2>
+  <table><thead><tr><th>Question</th><th>My answer</th></tr></thead><tbody>
+    <tr><td>Tools I use daily</td><td>Claude Code for new tools, GoHighLevel workflows, calendars, pipelines and its API, n8n and Zapier for connections, and Retell for AI voice agents.</td></tr>
+    <tr><td>Weekly rhythm</td><td>New work live every week, a short list of what shipped every Friday, and at least one problem I found and fixed on my own.</td></tr>
+    <tr><td>Documentation</td><td>A short note or Loom for everything I build, so nothing lives only in my head.</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band rv" style="background:rgba(76,240,168,.04)"><div class="wrap">
+  <h2>How I would work</h2>
+  <ol class="work">
+    <li><h3>Week 1: map the business</h3>Trace leads, booked calls, setters, closers and onboarding, and list every tool, login and cost.</li>
+    <li><h3>Week 1: steady the AI</h3>Check the AI caller and setters, and add alerts so breaks are caught fast.</li>
+    <li><h3>Week 2: fix bottlenecks</h3>Remove the biggest manual steps in sales and client success.</li>
+    <li><h3>Week 3: connect the apps</h3>GoHighLevel, Slack, Meta Ads and Zoom talking to each other.</li>
+    <li><h3>Week 4: one home</h3>Start moving sheets, Notion and reports into FA HQ.</li>
+    <li><h3>Every Friday</h3>A short list of what shipped, plus the problem I found and fixed.</li>
+  </ol>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Safe for a live sales machine</h2>
+  <div class="cards">
+    <div class="card"><h3>Nothing breaks live</h3><p>New workflows are built switched off and tested before they touch real contacts.</p></div>
+    <div class="card"><h3>No silent failures</h3><p>Failed steps send an alert, so a broken form or expired connection gets fixed the same day.</p></div>
+    <div class="card"><h3>Documented changes</h3><p>Every automation is named and written down, so your team always knows what runs and why.</p></div>
+  </div>
+</div></section>
+
+<section class="band rv" style="background:rgba(255,209,107,.04)"><div class="wrap">
+  <h2>What you gain, and why me</h2>
+  <div class="cards">
+    <div class="card gold"><h3>Founder out of the weeds</h3><p>AI tools, automations and reports keep running without you stepping in.</p></div>
+    <div class="card gold"><h3>Faster speed to lead</h3><p>Leads get a reply and a booked call while they are still interested.</p></div>
+    <div class="card gold"><h3>A builder, not a talker</h3><p>I build inside the CRM myself, across both no code tools and real code, so you are never stuck when a tool falls short.</p></div>
+  </div>
+  <h3 style="margin-top:34px">Similar work</h3>
+  <div class="cards">
+    <div class="card"><h3>GoHighLevel to ActiveCampaign sync</h3><p>Lead sync automation for a spa business, moving new leads between the two systems automatically.</p></div>
+    <div class="card"><h3>GoHighLevel school and community</h3><p>Course, community and email automation build inside GoHighLevel for an online school.</p></div>
+    <div class="card"><h3>Multi brand CRM automation</h3><p>GoHighLevel and AI automation across several brands, plus GoHighLevel work for gyms and fitness businesses.</p></div>
+  </div>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Two things I need to know</h2>
+  <div class="qs">
+    <div class="q"><span class="mono">Question 1</span><p style="margin-top:8px">Which AI tool breaks most often today: the caller, the text setter or the DM setter?</p></div>
+    <div class="q"><span class="mono">Question 2</span><p style="margin-top:8px">Which number do you check most, and where does it live today?</p></div>
+  </div>
+</div></section>
+
+<footer class="mono">Prepared by Toheeb</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const steps=[["Audit","Look at your pipelines, tags, forms and current automations."],["Map","Agree the ideal lead and client journey with your teams."],["Prioritise","Rank fixes by time saved and deals protected."],["Build","Create the workflows, triggers and integrations."],["Test","Run dummy contacts through every path before launch."],["Improve","Watch real runs and tune what misfires."]];
+const flow=document.getElementById('flow');
+flow.innerHTML=steps.map((s,i)=>'<div class="step'+(i?'':' on')+'"><div class="n mono">Stage '+(i+1)+'</div><h3>'+s[0]+'</h3><p style="margin:0">'+s[1]+'</p></div>').join('');
+const els=[...flow.children];let k=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{els[k].classList.remove('on');k=(k+1)%els.length;els[k].classList.add('on')},2200);
+const crms=['Sales','AI setters','Reporting','Onboarding'];let crm=0;
+const tasks=[["Following up no show calls","Automatic no show rebooking by text and call"],["Handing leads from setter to closer","Closer gets the lead and notes in Slack instantly"],["Checking the AI setters","Health checks with alerts when an AI setter fails"],["Building daily sales numbers","Daily sales report in FA HQ"],["Onboarding new students","Automatic onboarding after payment"],["Tracking ad source of each sale","UTM and ad source saved on every contact"],["Webinar reminders","Webinar reminder sequence by email and text"]];
+const sel=new Set([0,2,3]);
+const $=id=>document.getElementById(id);
+const draw=()=>{
+$('crms').innerHTML=crms.map((c,i)=>'<button class="chip'+(i===crm?' on':'')+'" data-c="'+i+'">'+c+'</button>').join('');
+$('tasks').innerHTML=tasks.map((t,i)=>'<label class="chk"><input type="checkbox" data-t="'+i+'"'+(sel.has(i)?' checked':'')+'> '+t[0]+'</label>').join('');
+const p=[...sel].sort((a,b)=>a-b).map(i=>'<li>'+tasks[i][1]+' ('+crms[crm]+')'+'</li>');
+$('plan').innerHTML=p.length?p.join(''):'<li>Tick a task to see its automation</li>';$('cnt').textContent=sel.size;};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){crm=+c.dataset.c;draw();}});
+document.addEventListener('change',e=>{const t=e.target.dataset.t;if(t!==undefined){e.target.checked?sel.add(+t):sel.delete(+t);draw();}});
+draw();
+if(window.gsap&&!reduce){gsap.registerPlugin(ScrollTrigger);gsap.from('.h-in',{y:30,opacity:0,duration:.9,stagger:.15,ease:'power3.out'});document.querySelectorAll('.rv').forEach(s=>gsap.from(s,{y:40,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:s,start:'top 85%'}}));}
+}
+</script>
+</body>
+</html>
